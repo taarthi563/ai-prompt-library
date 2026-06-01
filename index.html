@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PromptGlass - A premium, modern, glassmorphic AI Prompt Library featuring curated and custom-made prompts for coding, design, and writing.">
+    <title>PromptGlass | AI Prompt Library</title>
+    <!-- Google Fonts: Outfit & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Aurora Glow Blobs -->
+    <div class="aurora-container" aria-hidden="true">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <!-- App Container -->
+    <div class="app-wrapper">
+        <!-- Navigation / Header -->
+        <header class="main-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h1>Prompt<span>Glass</span></h1>
+            </div>
+
+            <!-- Global Actions -->
+            <div class="header-actions">
+                <!-- Search Bar -->
+                <div class="search-container">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Search prompts, tags..." autocomplete="off">
+                    <button id="search-clear-btn" class="clear-btn" aria-label="Clear search" style="display: none;">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle dark/light theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Filters Section -->
+        <section class="filters-section">
+            <nav class="category-filters" aria-label="Category filter">
+                <button class="filter-btn active" data-category="all">
+                    <i class="fa-solid fa-border-all"></i> All Prompts
+                </button>
+                <button class="filter-btn" data-category="coding">
+                    <i class="fa-solid fa-code"></i> Coding
+                </button>
+                <button class="filter-btn" data-category="design">
+                    <i class="fa-solid fa-palette"></i> Design
+                </button>
+                <button class="filter-btn" data-category="writing">
+                    <i class="fa-solid fa-pen-nib"></i> Writing
+                </button>
+                <button class="filter-btn" data-category="favorites">
+                    ⭐ Favorites
+                </button>
+            </nav>
+            <div class="stats-counter" id="stats-counter">
+                Showing 0 prompts
+            </div>
+        </section>
+
+        <!-- Main Prompts Grid -->
+        <main class="prompts-grid-container">
+            <div class="prompts-grid" id="prompts-grid">
+                <!-- Prompts will be dynamically generated here -->
+            </div>
+            
+            <!-- Empty State -->
+            <div class="empty-state" id="empty-state" style="display: none;">
+                <div class="empty-state-icon">
+                    <i class="fa-solid fa-folder-open"></i>
+                </div>
+                <h2>No Prompts Found</h2>
+                <p>Try adjusting your search query or category filters, or add a custom prompt!</p>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <p>&copy; 2026 PromptGlass. Elevating AI interactions through crystal-clear engineering.</p>
+        </footer>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button class="fab-btn" id="open-modal-btn" aria-label="Add custom prompt">
+        <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <!-- Modal Popup Form (Glassmorphic) -->
+    <div class="modal-overlay" id="prompt-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="modal-content glass-card">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h2 id="modal-title"><i class="fa-solid fa-circle-plus"></i> Add New Prompt</h2>
+                <button class="modal-close-btn" id="close-modal-btn" aria-label="Close modal">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Modal Form -->
+            <form id="add-prompt-form" class="modal-form" novalidate>
+                <div class="form-group">
+                    <label for="prompt-title">Prompt Title</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-heading input-icon"></i>
+                        <input type="text" id="prompt-title" name="title" placeholder="e.g., Python Web Scraper Refactor" required maxlength="50">
+                    </div>
+                    <span class="error-msg" id="title-error"></span>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="prompt-category">Category</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-tags input-icon"></i>
+                            <select id="prompt-category" name="category" required>
+                                <option value="coding">Coding</option>
+                                <option value="design">Design</option>
+                                <option value="writing">Writing</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prompt-tags">Tags (comma separated)</label>
+                        <div class="input-wrapper">
+                            <i class="fa-solid fa-hashtag input-icon"></i>
+                            <input type="text" id="prompt-tags" name="tags" placeholder="e.g., python, scraping, clean-code" required>
+                        </div>
+                        <span class="error-msg" id="tags-error"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="prompt-description">Short Description</label>
+                    <div class="input-wrapper">
+                        <i class="fa-solid fa-circle-info input-icon"></i>
+                        <input type="text" id="prompt-description" name="description" placeholder="Briefly describe what this prompt achieves..." required maxlength="100">
+                    </div>
+                    <span class="error-msg" id="description-error"></span>
+                </div>
+
+                <div class="form-group">
+                    <label for="prompt-body">Prompt Text</label>
+                    <div class="textarea-wrapper">
+                        <textarea id="prompt-body" name="body" rows="5" placeholder="Paste your AI prompt template here. Use [brackets] for user variables..." required></textarea>
+                    </div>
+                    <span class="error-msg" id="body-error"></span>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="cancel-modal-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Prompt</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification System -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
